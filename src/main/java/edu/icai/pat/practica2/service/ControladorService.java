@@ -13,6 +13,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Service
 public class ControladorService {
     @Autowired
@@ -62,6 +65,9 @@ public class ControladorService {
         }else{
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
+    }
+    public ArrayList<LineaCarrito> getAll(){
+        return (ArrayList<LineaCarrito>) lineaCarritoRepo.findAll();
     }
 
     @Transactional

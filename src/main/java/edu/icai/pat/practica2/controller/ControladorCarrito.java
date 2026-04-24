@@ -1,6 +1,7 @@
 package edu.icai.pat.practica2.controller;
 
 import edu.icai.pat.practica2.entity.Carrito;
+import edu.icai.pat.practica2.entity.LineaCarrito;
 import edu.icai.pat.practica2.entity.ModeloArticulo;
 import edu.icai.pat.practica2.service.ControladorService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -8,6 +9,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
+
+@CrossOrigin(origins = "*")
 @RestController
 public class ControladorCarrito {
 
@@ -27,6 +31,11 @@ public class ControladorCarrito {
     @PutMapping("/api/carrito/{nombreArticulo}/incremento/{incremento}")
     public ModeloArticulo incrementa(@PathVariable String nombreArticulo, @PathVariable Integer incremento) {
         return controladorService.incrementaArticulo(nombreArticulo, incremento);
+    }
+
+    @GetMapping("api/carrito/")
+    public ArrayList<LineaCarrito> getAll(){
+        return controladorService.getAll();
     }
 
     @DeleteMapping("/api/carrito/borrar/{nombre}")
